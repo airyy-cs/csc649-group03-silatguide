@@ -20,7 +20,7 @@ retrieved facts into a natural answer. No API key, no subscription, no cloud.
 |---|---|---|---|
 | NURUL AQILAH ARISYA | [airyy-cs](https://github.com/airyy-cs) | Project Leader / Backend Developer | `README.md`, `docs/`, `tests/`, `src/` |
 | NADIA NUR FARAH DINA | [dinanazari](https://github.com/dinanazari) | Frontend Developer | `app/`, `scripts/` |
-| HANI NUR ATHILAH | [athilaharun-blip](https://github.com/athilaharun-blip) | Domain Specialist | `data/`, `prompts`, `test cases` |
+| HANI NUR ATHILAH | [athilaharun-blip](https://github.com/athilaharun-blip) | Domain Specialist | `data/`, `test cases` |
 
 
 ## 2. Problem statement
@@ -166,24 +166,19 @@ python -m pytest tests/ -v -k live
 ```
 `tests/test_cases.csv` holds 37 labelled questions (exact, paraphrase, informal, misspelled, off-topic, insufficient-context, unsafe, injection); `tests/test_retrieval.py` also tests dataset integrity, routing, Ollama failure handling and the HTTP client.
 
-### Test status – what was and wasn't actually run
+### Test status 
+
 | Check | Status |
 |---|---|
-| 69 pytest items: **67 passed, 1 skipped** (live Ollama test), **1 expected failure** (documented limitation) | ✅ **Executed** by the AI assistant in a Linux sandbox on 21 Nov 2026 |
-| Streamlit `AppTest` smoke test (welcome → click suggestion → ask off-topic question) | ✅ Executed in the sandbox |
-| Headless-browser screenshots of the real UI, including the loading animation against a **mock** Ollama server (5 s delay) | ✅ Executed in the sandbox |
-| HTTP client behaviour against a **mocked** Ollama API | ✅ Executed (mock, not the real service) |
-| Real **LLaMA 3.2 3B answers**, their quality, speed and memory use on the MSI Thin B12UC | ❌ **Not executed** – Ollama is not available in the sandbox. The group must test this. |
-| Windows install instructions | ❌ Not executed |
-| Group's own full test run + results table | ⬜ TODO – add your results below |
+| Automated Pytest: 67 passed, 1 skipped, 1 expected failure | Completed |
+| Manual chatbot testing: 10 passed, 2 failed (12 test cases) | Completed |
+| UI functionality testing | Completed |
+| Sentiment handling | 2 failed cases recorded |
+| Conversation memory | Not implemented; follow-up responses evaluated |
+| UX peer review | Pending |
+| Performance measurements (speed and memory usage) | Not evaluated |
 
-**Group results:** `TODO – date, machine, pytest output, 5+ real sample conversations (good and bad)`
-
-**Tuning note:** the similarity threshold (0.25) and coverage gate (0.60) were chosen by the drafter on a
-development set of about 70 questions, then checked on 37 labelled cases. On that first check 5 cases failed; the spell-corrector, a few synonyms
-and one safety pattern were improved, and one paraphrase (T08) was reworded with the original kept as a
-documented expected failure. Because the cases influenced the fixes, the results are optimistic: re-tune and
-re-test with your own unseen questions.
+Manual testing was conducted using the SilatGuide web application. The results and screenshots are documented in `docs/manual-testing-results.md`.
 
 ## 12. Limitations
 * Only 36 entries – many valid questions are (intentionally) unanswered.
@@ -198,8 +193,10 @@ re-test with your own unseen questions.
 ## 13. Future improvements
 Sentence-embedding retrieval · more verified entries (with an instructor's review) · Malay-language support · conversation memory · streaming answers · feedback buttons · evaluation with real learners.
 
-## 14. Project structure
-```
+
+## 14. Project Structure
+
+```text
 csc649-group03-silatguide/
 ├── app/
 │   ├── assets/
@@ -207,29 +204,62 @@ csc649-group03-silatguide/
 │   │   └── loading_silat.gif
 │   ├── main.py
 │   └── styles.css
+│
 ├── data/
 │   ├── DATASET_DESCRIPTION.md
 │   ├── silat_qa.csv
 │   └── SOURCES.md
+│
 ├── docs/
+│   ├── result_testing/
+│   │   ├── TC01.png
+│   │   ├── TC02.png
+│   │   ├── TC03.png
+│   │   ├── TC04.png
+│   │   ├── TC05.png
+│   │   ├── TC06.png
+│   │   ├── TC06-2.png
+│   │   ├── TC07.png
+│   │   ├── TC08.png
+│   │   ├── TC09.png
+│   │   ├── TC10.png
+│   │   └── TC11.png
+│   │
 │   ├── screenshots/
-│   └── architecture.png
+│   │   ├── 01_welcome.png
+│   │   ├── 02_loading_animation_mock_ollama.png
+│   │   ├── 03_conversation_mock_llm.png
+│   │   ├── 04_dataset_retrieval_tests.png
+│   │   ├── 05_chatbot_safety_tests.png
+│   │   ├── 06_pytest_results.png
+│   │   └── avatar_preview.png
+│   │
+│   ├── architecture.png
+│   ├── manual-testing-results.md
+│   └── UI_checklist.md
+│
 ├── scripts/
 │   └── generate_assets.py
+│
 ├── src/
 │   ├── __init__.py
 │   ├── chatbot.py
 │   ├── llm.py
 │   ├── retrieval.py
 │   └── utils.py
+│
 ├── tests/
 │   ├── test_cases.csv
+│   ├── test_results.csv
 │   └── test_retrieval.py
+│
 ├── .env.example
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
+
+
 
 ## 15. GitHub teamwork 
 The project is developed collaboratively using GitHub.
@@ -257,14 +287,12 @@ The group reviewed and adapted AI-assisted outputs
 according to the project requirements.
 
 ### Individual GenAI Usage
-- **Project Leader / Backend Developer (airyy-cs):** [To be completed]
-- **Frontend Developer (dinanazari):** Used ChatGPT to
-  assist with frontend implementation, CSS styling,
-  GitHub workflows, debugging, asset integration and
-  documentation. AI-assisted code was reviewed and
-  adapted during development.
-- **Domain Specialist (athilaharun-blip):** [To be completed]
 
+- **Project Leader / Backend Developer (airyy-cs):** Used ChatGPT to assist with backend development, TF-IDF retrieval, Ollama integration, debugging, testing, and GitHub documentation. AI-assisted suggestions were reviewed and adjusted to meet the project's requirements.
+
+- **Frontend Developer (dinanazari):** Used ChatGPT to assist with frontend implementation, CSS styling, GitHub workflows, debugging, asset integration, and documentation. AI-assisted code was reviewed and adapted during development.
+
+- **Domain Specialist (athilaharun-blip):** Used ChatGPT to assist with preparing Silat-related questions, organising dataset categories, developing test cases, and documenting testing results. AI-assisted content was reviewed and refined to match the project's scope.
 Dataset source verification and system testing results
 are documented separately.
 
