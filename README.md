@@ -131,6 +131,11 @@ git clone https://github.com/airyy-cs/csc649-group03-silatguide.git
 cd csc649-group03-silatguide
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
+# Run this only if script execution is blocked
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+# If not have erorr continue this 
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
