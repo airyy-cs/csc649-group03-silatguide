@@ -8,8 +8,11 @@ from __future__ import annotations
 import base64
 import html
 import re
+import random
+import pandas as pd
 import sys
 from pathlib import Path
+
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -36,12 +39,46 @@ SUGGESTIONS = [
 ]
 # Sidebar topic shortcuts (also ordinary questions).
 TOPICS = [
-    ("History", "How far back can Silat be traced in Malay history?"),
-    ("Styles", "What is Silat Harimau?"),
-    ("Clothing", "What do Silat practitioners traditionally wear?"),
-    ("Training safety", "Why is warming up important before Silat practice?"),
-    ("Ethics", "Is Silat meant for hurting other people?"),
+    ("History", "History and Origins of Silat"),
+    ("Styles", "Types and Styles of Silat"),
+    ("Clothing", "Traditional Clothing and Equipment"),
+    ("Training safety", "Training Safety"),
+    ("Ethics", "Ethics and Discipline"),
 ]
+
+@st.cache_data
+def load_topic_questions():
+    df = pd.read_csv(ROOT / "data" / "silat_qa.csv")
+
+    return {
+        category: group["Question"].tolist()
+        for category, group in df.groupby("Category")
+    }
+
+
+def get_next_topic_question(category):
+    questions = load_topic_questions().get(category, [])
+
+    if not questions:
+        return None
+
+    queues = st.session_state.setdefault("topic_queues", {})
+    last_questions = st.session_state.setdefault("topic_last_questions", {})
+
+    if not queues.get(category):
+        queue = questions.copy()
+        random.shuffle(queue)
+
+        # Avoid repeating the last question when restarting.
+        if len(queue) > 1 and queue[-1] == last_questions.get(category):
+            queue[0], queue[-1] = queue[-1], queue[0]
+
+        queues[category] = queue
+
+    question = queues[category].pop()
+    last_questions[category] = question
+
+    return question
 
 COPY_ICON = ("<svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='2' "
              "stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='11' height='11' rx='2.5'/>"
@@ -171,9 +208,12 @@ def render_sidebar(bot_av: str, s: Settings) -> None:
             st.rerun()
 
         st.markdown("<div class='sg-h4'>Suggested topics</div>", unsafe_allow_html=True)
-        for label, q in TOPICS:
+        for label, category in TOPICS:
             if st.button(label, key=f"topic_{label}", use_container_width=True):
-                ask(q)
+                question = get_next_topic_question(category)
+
+                if question:
+                    ask(question)
 
         stt = ollama_status(s.ollama_host, s.ollama_model)
         on = stt.ok
