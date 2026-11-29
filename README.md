@@ -9,7 +9,8 @@ retrieved facts into a natural answer. No API key, no subscription, no cloud.
 
 ![Welcome screen](docs/screenshots/01_welcome.png)
 
-> 🎬 **Demo video (2–4 min):** `add link `
+> 🎬 **Demo video (2–4 min):** https://drive.google.com/drive/folders/10ndU-Ma9BgUnvDCChIYkW82C8wRm00TW?usp=sharing 
+
 > 📦 **Repository:** [csc649-group03-silatguide](https://github.com/airyy-cs/csc649-group03-silatguide)
 
 ---
